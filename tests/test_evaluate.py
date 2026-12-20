@@ -13,6 +13,8 @@ from evaluate import (
     extract_answer,
     has_valid_think_tags,
     load_benchmark,
+    parse_args,
+    strip_trailing_control_tokens,
     _write_reports,
 )
 
@@ -74,6 +76,82 @@ class AnswerExtractionTests(unittest.TestCase):
         self.assertEqual(extract_answer(response), "5")
         self.assertEqual(extract_answer("We get it. Final Answer: 9"), "9")
 
+    def test_strips_only_known_trailing_generation_tokens(self):
+        response = "<think>reason</think>\nFinal Answer: 45<|im_end|>"
+        cleaned = strip_trailing_control_tokens(response)
+        self.assertEqual(cleaned, "<think>reason</think>\nFinal Answer: 45")
+        self.assertEqual(extract_answer(cleaned), "45")
+        self.assertIn("<think>reason</think>", cleaned)
+        self.assertEqual(
+            strip_trailing_control_tokens("Answer: 12<|endoftext|><|im_end|>"),
+            "Answer: 12",
+        )
+        self.assertEqual(
+            strip_trailing_control_tokens("Literal <|im_end|> in middle"),
+            "Literal <|im_end|> in middle",
+        )
+
+    def test_baseline_numeric_outputs_with_im_end_are_correct(self):
+        rows = [
+            {"id": "p1", "category": "arithmetic", "problem": "18+27?", "answer": "45"},
+            {"id": "p2", "category": "arithmetic", "problem": "144/12?", "answer": "12"},
+        ]
+        outputs = iter(["Final Answer: 45<|im_end|>", "Answer: 12<|im_end|>"])
+
+        class FakeDevice:
+            type = "cpu"
+
+        class FakeIds:
+            shape = (1, 2)
+
+            def numel(self):
+                return 2
+
+        class FakeInputs(dict):
+            def to(self, device):
+                return self
+
+        class FakeGenerated:
+            def __getitem__(self, index):
+                return FakeIds()
+
+        class Tokenizer:
+            pad_token_id = 0
+            eos_token_id = 1
+
+            def apply_chat_template(self, messages, **kwargs):
+                return messages[-1]["content"]
+
+            def __call__(self, prompt, **kwargs):
+                return FakeInputs({"input_ids": FakeIds()})
+
+            def decode(self, ids, **kwargs):
+                return next(outputs)
+
+        class Model:
+            embedding = types.SimpleNamespace(weight=types.SimpleNamespace(device=FakeDevice()))
+
+            def get_input_embeddings(self):
+                return self.embedding
+
+            def generate(self, **kwargs):
+                return FakeGenerated()
+
+        fake_torch = types.SimpleNamespace(
+            cuda=types.SimpleNamespace(is_available=lambda: False),
+            inference_mode=contextlib.nullcontext,
+        )
+        with mock.patch.dict(sys.modules, {"torch": fake_torch}):
+            run = evaluate_model(Tokenizer(), Model(), rows, "stub")
+        self.assertEqual(run["summary"]["accuracy"], 1.0)
+        self.assertEqual(run["summary"]["malformed_or_empty_count"], 0)
+        self.assertEqual([result["predicted_answer"] for result in run["results"]], ["45", "12"])
+        self.assertNotIn("<|im_end|>", run["results"][0]["output"])
+
+    def test_max_new_tokens_cli_default_and_override(self):
+        self.assertEqual(parse_args([]).max_new_tokens, 256)
+        self.assertEqual(parse_args(["--max_new_tokens", "512"]).max_new_tokens, 512)
+
 
 class TagComplianceTests(unittest.TestCase):
     def test_requires_one_nonempty_ordered_pair(self):
@@ -127,6 +205,7 @@ class CpuSmokeTests(unittest.TestCase):
                 return self.embedding
 
             def generate(self, **kwargs):
+                self.generation_kwargs = kwargs
                 return FakeGenerated()
 
         row = {"id": "smoke", "category": "arithmetic", "problem": "2 + 2?", "answer": "4"}
@@ -135,10 +214,12 @@ class CpuSmokeTests(unittest.TestCase):
             inference_mode=contextlib.nullcontext,
         )
         with mock.patch.dict(sys.modules, {"torch": fake_torch}):
-            result = evaluate_model(Tokenizer(), Model(), [row], "stub")["summary"]
+            model = Model()
+            result = evaluate_model(Tokenizer(), model, [row], "stub", max_new_tokens=512)["summary"]
         self.assertEqual(result["accuracy"], 1.0)
         self.assertEqual(result["malformed_or_empty_count"], 0)
         self.assertEqual(result["think_tag_compliance"], 1.0)
+        self.assertEqual(model.generation_kwargs["max_new_tokens"], 512)
 
     def test_writes_machine_and_human_readable_reports(self):
         report = {

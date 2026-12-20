@@ -120,8 +120,9 @@ malformed/empty answers, and `<think>` tag compliance. It writes
 `evaluation.json` and `evaluation.md` under the output directory.
 
 Use `--max_samples 5` for a short run. Pass `--lora none` to evaluate only the
-base model. Model weights are loaded from Hugging Face or the local cache, so
-the evaluation command requires access to the selected model files.
+base model. To allow longer reasoning traces, set `--max_new_tokens 512`;
+the default is 256. Model weights are loaded from Hugging Face or the local
+cache, so the evaluation command requires access to the selected model files.
 
 ---
 

@@ -74,6 +74,15 @@ def _boxed_values(text):
     return values
 
 
+def strip_trailing_control_tokens(text):
+    """Remove known generation terminators at the end, preserving reasoning tags."""
+    return re.sub(
+        r"(?:\s*(?:<\|im_end\|>|<\|endoftext\|>))+\s*$",
+        "",
+        text,
+    )
+
+
 def _clean_candidate(candidate):
     boxes = _boxed_values(candidate)
     if boxes:
@@ -167,6 +176,12 @@ def parse_args(argv=None):
     parser.add_argument("--lora", default=DEFAULT_LORA, help="LoRA adapter path, or 'none' to skip")
     parser.add_argument("--benchmark", default=DEFAULT_BENCHMARK, help="JSONL benchmark path")
     parser.add_argument("--max_samples", type=int, default=None, help="Evaluate only the first N rows")
+    parser.add_argument(
+        "--max_new_tokens",
+        type=int,
+        default=MAX_NEW_TOKENS,
+        help=f"Maximum generated tokens per prompt (default: {MAX_NEW_TOKENS})",
+    )
     parser.add_argument("--output_dir", default="evaluation_results", help="Directory for JSON and Markdown")
     return parser.parse_args(argv)
 
@@ -214,7 +229,7 @@ def _format_prompt(tokenizer, problem):
     return tokenizer.apply_chat_template(messages, tokenize=False, add_generation_prompt=True)
 
 
-def evaluate_model(tokenizer, model, rows, model_label):
+def evaluate_model(tokenizer, model, rows, model_label, max_new_tokens=MAX_NEW_TOKENS):
     import torch
 
     device = model.get_input_embeddings().weight.device
@@ -237,7 +252,7 @@ def evaluate_model(tokenizer, model, rows, model_label):
             generated = model.generate(
                 **inputs,
                 do_sample=False,
-                max_new_tokens=MAX_NEW_TOKENS,
+                max_new_tokens=max_new_tokens,
                 pad_token_id=(
                     tokenizer.pad_token_id
                     if tokenizer.pad_token_id is not None
@@ -249,7 +264,9 @@ def evaluate_model(tokenizer, model, rows, model_label):
             torch.cuda.synchronize(device)
         latency = time.perf_counter() - start_time
         output_ids = generated[0, input_length:]
-        output = tokenizer.decode(output_ids, skip_special_tokens=False).strip()
+        output = strip_trailing_control_tokens(
+            tokenizer.decode(output_ids, skip_special_tokens=False)
+        ).strip()
         predicted = extract_answer(output)
         compliant = has_valid_think_tags(output)
         malformed = _is_malformed_or_empty(output, predicted)
@@ -352,13 +369,17 @@ def main(argv=None):
     args = parse_args(argv)
     if args.max_samples is not None and args.max_samples <= 0:
         raise SystemExit("--max_samples must be greater than zero")
+    if args.max_new_tokens <= 0:
+        raise SystemExit("--max_new_tokens must be greater than zero")
     rows = load_benchmark(args.benchmark, args.max_samples)
     _seed_everything(SEED)
     runs = {}
 
     print(f"Evaluating {len(rows)} prompts with {args.model}...")
     tokenizer, model = _load_model(args.model)
-    runs["base"] = evaluate_model(tokenizer, model, rows, args.model)
+    runs["base"] = evaluate_model(
+        tokenizer, model, rows, args.model, args.max_new_tokens
+    )
     del model
 
     if args.lora.lower() != "none":
@@ -373,6 +394,7 @@ def main(argv=None):
             model,
             rows,
             f"{args.model} + {args.lora}",
+            args.max_new_tokens,
         )
         del model
 
@@ -383,7 +405,7 @@ def main(argv=None):
             "benchmark": args.benchmark,
             "samples": len(rows),
             "seed": SEED,
-            "max_new_tokens": MAX_NEW_TOKENS,
+            "max_new_tokens": args.max_new_tokens,
             "do_sample": False,
             "prompt_format": "shared system instruction + user problem via tokenizer chat template",
         },
