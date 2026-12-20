@@ -102,6 +102,27 @@ python3 chat.py --model Qwen/Qwen2.5-1.5B-Instruct
 ```
 All chat logs are automatically recorded locally into `chat_history.md`. A sample testing transcript is available in `examples/sample_chat_transcript.md`.
 
+### Evaluate the R1 reasoning LoRA
+Run the same fixed held-out prompts against the base model and R1 adapter:
+```bash
+python3 evaluate.py \
+  --model Qwen/Qwen2.5-1.5B-Instruct \
+  --lora checkpoints/r1_reasoning_lora \
+  --benchmark benchmarks/math_heldout.jsonl \
+  --output_dir evaluation_results
+```
+The version 1 benchmark contains 100 locally authored math problems and is
+maintained separately from training data; see `benchmarks/README.md`. Evaluation
+uses the same chat-template prompt for both runs, seed 42, greedy decoding, and
+at most 256 generated tokens. The script reports accuracy, per-prompt average
+latency, peak allocated VRAM (or N/A on CPU), average output-token count,
+malformed/empty answers, and `<think>` tag compliance. It writes
+`evaluation.json` and `evaluation.md` under the output directory.
+
+Use `--max_samples 5` for a short run. Pass `--lora none` to evaluate only the
+base model. Model weights are loaded from Hugging Face or the local cache, so
+the evaluation command requires access to the selected model files.
+
 ---
 
 ## 📂 Project Structure
@@ -110,6 +131,9 @@ All chat logs are automatically recorded locally into `chat_history.md`. A sampl
 FirstLLM/
 ├── assets/
 │   └── banner.png             # Project banner
+├── benchmarks/
+│   ├── README.md              # Held-out benchmark version and data format
+│   └── math_heldout.jsonl     # Version 1 evaluation prompts
 ├── checkpoints/
 │   ├── best_model.pt          # Scratch Mini-GPT weights
 │   ├── chat_lora/             # SmolLM2 135M LoRA adapter
@@ -124,6 +148,7 @@ FirstLLM/
 ├── finetune_chat.py           # LoRA instruction fine-tuning
 ├── train_1b_math.py           # 1.5B scaling with MetaMathQA
 ├── train_r1_reasoning.py      # DeepSeek-R1 reasoning fine-tuning
+├── evaluate.py                # Held-out base/LoRA evaluation
 ├── chat.py                    # Interactive terminal chatbot
 └── requirements.txt           # Python dependencies
 ```

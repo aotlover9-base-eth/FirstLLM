@@ -1,0 +1,100 @@
+{"id":"arith-001","category":"arithmetic","problem":"What is 18 + 27?","answer":"45"}
+{"id":"arith-002","category":"arithmetic","problem":"What is 144 divided by 12?","answer":"12"}
+{"id":"arith-003","category":"arithmetic","problem":"Calculate 7 multiplied by 8.","answer":"56"}
+{"id":"arith-004","category":"arithmetic","problem":"What is 125 minus 68?","answer":"57"}
+{"id":"arith-005","category":"arithmetic","problem":"Evaluate 2.5 × 4.","answer":"10"}
+{"id":"arith-006","category":"arithmetic","problem":"What is 15% of 240?","answer":"36"}
+{"id":"arith-007","category":"arithmetic","problem":"Calculate 3/4 + 1/8.","answer":"7/8"}
+{"id":"arith-008","category":"arithmetic","problem":"Calculate 5/6 − 1/3.","answer":"1/2"}
+{"id":"arith-009","category":"arithmetic","problem":"Evaluate 2 to the fifth power.","answer":"32"}
+{"id":"arith-010","category":"arithmetic","problem":"What is the positive square root of 144?","answer":"12"}
+{"id":"arith-011","category":"arithmetic","problem":"Calculate 21 × 13.","answer":"273"}
+{"id":"arith-012","category":"arithmetic","problem":"What is 999 + 1001?","answer":"2000"}
+{"id":"arith-013","category":"arithmetic","problem":"Evaluate 6.4 ÷ 0.8.","answer":"8"}
+{"id":"arith-014","category":"arithmetic","problem":"What is 17 squared?","answer":"289"}
+{"id":"arith-015","category":"arithmetic","problem":"Calculate 40% of 85.","answer":"34"}
+{"id":"arith-016","category":"arithmetic","problem":"Evaluate (7/9) × 27.","answer":"21"}
+{"id":"arith-017","category":"arithmetic","problem":"What is 3.6 + 4.75?","answer":"8.35"}
+{"id":"arith-018","category":"arithmetic","problem":"Evaluate 250 − 4 × 35 using order of operations.","answer":"110"}
+{"id":"arith-019","category":"arithmetic","problem":"What is 2/5 of 90?","answer":"36"}
+{"id":"arith-020","category":"arithmetic","problem":"Calculate 1.2 × 0.5.","answer":"0.6"}
+{"id":"alg-001","category":"algebra","problem":"Solve for x: x + 17 = 42.","answer":"25"}
+{"id":"alg-002","category":"algebra","problem":"Solve for x: 3x = 54.","answer":"18"}
+{"id":"alg-003","category":"algebra","problem":"Solve for x: 5x − 7 = 28.","answer":"7"}
+{"id":"alg-004","category":"algebra","problem":"Solve for x: 2x + 9 = 25.","answer":"8"}
+{"id":"alg-005","category":"algebra","problem":"Solve for x: 7x + 3 = 52.","answer":"7"}
+{"id":"alg-006","category":"algebra","problem":"Solve for x: 4x − 11 = 13.","answer":"6"}
+{"id":"alg-007","category":"algebra","problem":"Solve for x: 9x = 81.","answer":"9"}
+{"id":"alg-008","category":"algebra","problem":"Solve for x: x/5 = 12.","answer":"60"}
+{"id":"alg-009","category":"algebra","problem":"Solve for x: 3(x + 4) = 30.","answer":"6"}
+{"id":"alg-010","category":"algebra","problem":"Solve for x: 2x − 5 = 17.","answer":"11"}
+{"id":"alg-011","category":"algebra","problem":"Solve for x: 6x + 8 = 2.","answer":"-1"}
+{"id":"alg-012","category":"algebra","problem":"Solve for x: 4(x − 3) = 20.","answer":"8"}
+{"id":"alg-013","category":"algebra","problem":"Solve for x: 3x + 2 = 2x + 14.","answer":"12"}
+{"id":"alg-014","category":"algebra","problem":"Solve for x: 5x − 4 = 3x + 10.","answer":"7"}
+{"id":"alg-015","category":"algebra","problem":"Solve for x: x/3 + 5 = 11.","answer":"18"}
+{"id":"alg-016","category":"algebra","problem":"Solve for x: 8 − 2x = −6.","answer":"7"}
+{"id":"alg-017","category":"algebra","problem":"Solve for x: (x + 2)/4 = 5.","answer":"18"}
+{"id":"alg-018","category":"algebra","problem":"Solve for x: 7(x − 1) = 35.","answer":"6"}
+{"id":"alg-019","category":"algebra","problem":"Solve for x: 2(x + 3) + 4 = 20.","answer":"5"}
+{"id":"alg-020","category":"algebra","problem":"Solve for x: 10x + 7 = 3x + 28.","answer":"3"}
+{"id":"geom-001","category":"geometry","problem":"A rectangle is 8 cm long and 5 cm wide. What is its perimeter in cm?","answer":"26"}
+{"id":"geom-002","category":"geometry","problem":"What is the area of a rectangle with sides 9 m and 7 m?","answer":"63"}
+{"id":"geom-003","category":"geometry","problem":"A triangle has base 10 cm and height 6 cm. What is its area in square cm?","answer":"30"}
+{"id":"geom-004","category":"geometry","problem":"A circle has radius 7 cm. Express its circumference in terms of π.","answer":"14π"}
+{"id":"geom-005","category":"geometry","problem":"A circle has radius 3 m. Express its area in terms of π.","answer":"9π"}
+{"id":"geom-006","category":"geometry","problem":"Two angles in a triangle are 55° and 65°. What is the third angle in degrees?","answer":"60"}
+{"id":"geom-007","category":"geometry","problem":"A right triangle has legs 6 cm and 8 cm. What is the hypotenuse length in cm?","answer":"10"}
+{"id":"geom-008","category":"geometry","problem":"A square has side length 11 cm. What is its perimeter in cm?","answer":"44"}
+{"id":"geom-009","category":"geometry","problem":"Find the volume in cubic cm of a box measuring 2 cm by 3 cm by 4 cm.","answer":"24"}
+{"id":"geom-010","category":"geometry","problem":"A rectangle has length 9 cm and width 6 cm. What is its perimeter in cm?","answer":"30"}
+{"id":"geom-011","category":"geometry","problem":"A triangle has base 14 m and height 5 m. What is its area in square m?","answer":"35"}
+{"id":"geom-012","category":"geometry","problem":"A circle has diameter 10 cm. Express its circumference in terms of π.","answer":"10π"}
+{"id":"geom-013","category":"geometry","problem":"What is the area of a square whose side is 5 m?","answer":"25"}
+{"id":"geom-014","category":"geometry","problem":"A parallelogram has base 12 cm and perpendicular height 4 cm. What is its area in square cm?","answer":"48"}
+{"id":"geom-015","category":"geometry","problem":"A trapezoid has parallel sides 8 cm and 12 cm and height 5 cm. What is its area in square cm?","answer":"50"}
+{"id":"nt-001","category":"number_theory","problem":"What is the greatest common divisor of 48 and 18?","answer":"6"}
+{"id":"nt-002","category":"number_theory","problem":"What is the least common multiple of 12 and 18?","answer":"36"}
+{"id":"nt-003","category":"number_theory","problem":"What is the smallest prime number greater than 29?","answer":"31"}
+{"id":"nt-004","category":"number_theory","problem":"How many positive divisors does 12 have?","answer":"6"}
+{"id":"nt-005","category":"number_theory","problem":"What is the remainder when 100 is divided by 7?","answer":"2"}
+{"id":"nt-006","category":"number_theory","problem":"Write 24 as a product of prime powers.","answer":"2^3 × 3"}
+{"id":"nt-007","category":"number_theory","problem":"What is the sum of the first 10 positive integers?","answer":"55"}
+{"id":"nt-008","category":"number_theory","problem":"Is 97 prime? Answer yes or no.","answer":"yes"}
+{"id":"nt-009","category":"number_theory","problem":"What is the smallest prime factor of 91?","answer":"7"}
+{"id":"nt-010","category":"number_theory","problem":"What is 3 to the fourth power?","answer":"81"}
+{"id":"nt-011","category":"number_theory","problem":"What is the greatest common divisor of 84 and 30?","answer":"6"}
+{"id":"nt-012","category":"number_theory","problem":"How many multiples of 5 are there among the integers from 1 through 50?","answer":"10"}
+{"id":"nt-013","category":"number_theory","problem":"What is the smallest positive multiple of 9 whose digits sum to 9 and which is greater than 10?","answer":"18"}
+{"id":"nt-014","category":"number_theory","problem":"What is the least common multiple of 8 and 14?","answer":"56"}
+{"id":"nt-015","category":"number_theory","problem":"What is 5 factorial?","answer":"120"}
+{"id":"prob-001","category":"probability","problem":"A fair coin is flipped twice. What is the probability of getting heads both times?","answer":"1/4"}
+{"id":"prob-002","category":"probability","problem":"A fair six-sided die is rolled. What is the probability of an even result?","answer":"1/2"}
+{"id":"prob-003","category":"probability","problem":"A bag contains 3 red and 2 blue balls. What is the probability of drawing a red ball?","answer":"3/5"}
+{"id":"prob-004","category":"probability","problem":"Two fair six-sided dice are rolled. What is the probability their sum is 7?","answer":"1/6"}
+{"id":"prob-005","category":"probability","problem":"One card is drawn from a standard 52-card deck. What is the probability it is an ace?","answer":"1/13"}
+{"id":"prob-006","category":"probability","problem":"A spinner has 4 equal sections, exactly 1 of which is blue. What is the probability of landing on blue?","answer":"1/4"}
+{"id":"prob-007","category":"probability","problem":"A fair six-sided die is rolled. What is the probability the result is greater than 4?","answer":"1/3"}
+{"id":"prob-008","category":"probability","problem":"A jar contains 4 green and 6 yellow beads. What is the probability of randomly selecting a green bead?","answer":"2/5"}
+{"id":"prob-009","category":"probability","problem":"A fair coin is flipped twice. What is the probability of getting exactly one head?","answer":"1/2"}
+{"id":"prob-010","category":"probability","problem":"One card is drawn from a standard deck. What is the probability it is red?","answer":"1/2"}
+{"id":"prob-011","category":"probability","problem":"Two fair dice are rolled. What is the probability both show six?","answer":"1/36"}
+{"id":"prob-012","category":"probability","problem":"An integer is chosen uniformly from 1 through 10. What is the probability it is even?","answer":"1/2"}
+{"id":"prob-013","category":"probability","problem":"A bag contains 2 red and 3 blue balls. One ball is selected at random. What is the probability it is blue?","answer":"3/5"}
+{"id":"prob-014","category":"probability","problem":"A box has 3 red and 2 blue marbles. Two are drawn without replacement. What is the probability both are red?","answer":"3/10"}
+{"id":"prob-015","category":"probability","problem":"A fair six-sided die is rolled. What is the probability of rolling a prime number?","answer":"1/2"}
+{"id":"seq-001","category":"sequences","problem":"What is the next term: 3, 6, 9, 12, ...?","answer":"15"}
+{"id":"seq-002","category":"sequences","problem":"What is the next term: 2, 4, 8, 16, ...?","answer":"32"}
+{"id":"seq-003","category":"sequences","problem":"What is the next term: 5, 8, 11, 14, ...?","answer":"17"}
+{"id":"seq-004","category":"sequences","problem":"What is the next term: 1, 4, 9, 16, ...?","answer":"25"}
+{"id":"seq-005","category":"sequences","problem":"What is the next term: 1, 1, 2, 3, 5, ...?","answer":"8"}
+{"id":"seq-006","category":"sequences","problem":"What is the next term: 20, 17, 14, 11, ...?","answer":"8"}
+{"id":"seq-007","category":"sequences","problem":"What is the next term: 2, 5, 10, 17, ...?","answer":"26"}
+{"id":"seq-008","category":"sequences","problem":"What is the next term: 1, 2, 4, 7, 11, ...?","answer":"16"}
+{"id":"seq-009","category":"sequences","problem":"What is the next term: 100, 50, 25, 12.5, ...?","answer":"6.25"}
+{"id":"seq-010","category":"sequences","problem":"What is the next term: 3, 9, 27, ...?","answer":"81"}
+{"id":"seq-011","category":"sequences","problem":"What is the next term: 7, 14, 28, 56, ...?","answer":"112"}
+{"id":"seq-012","category":"sequences","problem":"What is the next term: 4, 7, 13, 25, ...?","answer":"49"}
+{"id":"seq-013","category":"sequences","problem":"What is the next term: 1, 8, 27, 64, ...?","answer":"125"}
+{"id":"seq-014","category":"sequences","problem":"What is the next term: 2, 3, 5, 8, 12, ...?","answer":"17"}
+{"id":"seq-015","category":"sequences","problem":"What is the next term: 10, 20, 19, 38, 37, ...?","answer":"74"}
