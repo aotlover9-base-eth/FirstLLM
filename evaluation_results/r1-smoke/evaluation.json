@@ -1,0 +1,162 @@
+{
+  "config": {
+    "model": "Qwen/Qwen2.5-1.5B-Instruct",
+    "lora": "checkpoints/r1_reasoning_lora",
+    "benchmark": "benchmarks/math_heldout.jsonl",
+    "samples": 5,
+    "seed": 42,
+    "max_new_tokens": 256,
+    "do_sample": false,
+    "prompt_format": "shared system instruction + user problem via tokenizer chat template"
+  },
+  "runs": {
+    "base": {
+      "summary": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct",
+        "samples": 5,
+        "accuracy": 0.0,
+        "average_latency_seconds": 0.8881162847974338,
+        "peak_vram_mb": 2961.33,
+        "average_output_tokens": 72.8,
+        "malformed_or_empty_count": 0,
+        "think_tag_compliance": 0.4
+      },
+      "results": [
+        {
+          "id": "arith-001",
+          "category": "arithmetic",
+          "expected_answer": "45",
+          "predicted_answer": "45<|im_end|>",
+          "correct": false,
+          "latency_seconds": 0.6618002789909951,
+          "output_tokens": 21,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "Think: To solve this, we simply add the two numbers together.\n\nFinal Answer: 45<|im_end|>"
+        },
+        {
+          "id": "arith-002",
+          "category": "arithmetic",
+          "expected_answer": "12",
+          "predicted_answer": "12<|im_end|>",
+          "correct": false,
+          "latency_seconds": 1.8542918200255372,
+          "output_tokens": 168,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "Think: To divide 144 by 12, we can use long division.\n\n1. Divide 1 (the first digit of 144) by 12. Since 1 is less than 12, we consider it as 10.\n   - 1 ÷ 12 = 0 remainder 10\n\n2. Bring down the next digit (4), making it 104.\n   - 104 ÷ 12 = 8 remainder 8\n\n3. Bring down the last digit (4), making it 84.\n   - 84 ÷ 12 = 7 remainder 0\n\nSo, 144 divided by 12 equals 12 with no remainder.\n\nFinal Answer: 12<|im_end|>"
+        },
+        {
+          "id": "arith-003",
+          "category": "arithmetic",
+          "expected_answer": "56",
+          "predicted_answer": "56<|im_end|>",
+          "correct": false,
+          "latency_seconds": 0.16324618901126087,
+          "output_tokens": 14,
+          "malformed_or_empty": false,
+          "think_tags_compliant": true,
+          "output": "<think>...</think>\nFinal Answer: 56<|im_end|>"
+        },
+        {
+          "id": "arith-004",
+          "category": "arithmetic",
+          "expected_answer": "57",
+          "predicted_answer": "57<|im_end|>",
+          "correct": false,
+          "latency_seconds": 0.25118665100308135,
+          "output_tokens": 23,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "Think: To find the difference between two numbers, subtract one from the other.\n\nFinal Answer: 57<|im_end|>"
+        },
+        {
+          "id": "arith-005",
+          "category": "arithmetic",
+          "expected_answer": "10",
+          "predicted_answer": "10.0<|im_end|>",
+          "correct": false,
+          "latency_seconds": 1.5100564849562943,
+          "output_tokens": 138,
+          "malformed_or_empty": false,
+          "think_tags_compliant": true,
+          "output": "<think>\nTo multiply decimals, we first ignore the decimal points and multiply as if they were whole numbers.\n25 × 4 = 100\n\nNow, count the total number of digits after the decimal points in both numbers:\nIn 2.5 there is 1 digit after the decimal point.\nIn 4 there are 0 digits after the decimal point.\n\nTotal: 1 + 0 = 1 digit after the decimal point.\n\nPlace the decimal point in our product so that it has this many digits after it.\nTherefore, 2.5 × 4 = 10.0\n</think>\n\nFinal Answer: 10.0<|im_end|>"
+        }
+      ]
+    },
+    "lora": {
+      "summary": {
+        "model": "Qwen/Qwen2.5-1.5B-Instruct + checkpoints/r1_reasoning_lora",
+        "samples": 5,
+        "accuracy": 0.0,
+        "average_latency_seconds": 5.264389113395009,
+        "peak_vram_mb": 3034.18,
+        "average_output_tokens": 256,
+        "malformed_or_empty_count": 1,
+        "think_tag_compliance": 0.0
+      },
+      "results": [
+        {
+          "id": "arith-001",
+          "category": "arithmetic",
+          "expected_answer": "45",
+          "predicted_answer": "Let me check if that makes sense. If I start with 18 and add 27, that's like starting at 18 and moving forward 27 steps. Each step is one unit, right? So going from 18 to 27 is 9 units up. Therefore, 18 + 27 should equal",
+          "correct": false,
+          "latency_seconds": 5.351571675972082,
+          "output_tokens": 256,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "<think>\nOkay, so I need to solve this addition problem: 18 plus 27. Hmm, let me think about how to add these numbers step by step.\n\nFirst, maybe I can break it down into smaller parts. Let's see, 18 and 27. If I have 10 ones, that would be 10. Then, adding another ten gives me 20. So far, 10 + 20 = 30. That seems straightforward.\n\nNow, the next part is 8 more than 20. Wait, no, actually, 27 minus 18 equals 9. But since we're adding 27 instead of subtracting, that means after getting 30 from the first part, we need to add 9 more. So 30 + 9 should give us the total sum.\n\nLet me check if that makes sense. If I start with 18 and add 27, that's like starting at 18 and moving forward 27 steps. Each step is one unit, right? So going from 18 to 27 is 9 units up. Therefore, 18 + 27 should equal"
+        },
+        {
+          "id": "arith-002",
+          "category": "arithmetic",
+          "expected_answer": "12",
+          "predicted_answer": "Let me start with 144 - 12 = 132. Then 132 - 12 = 120. Then 120 - 12 = 108. Then 108 - 12 = 96. Then 96 - 12 = 84. Then 84 - 12 = 72. Then 72 - 12 = 60. Then 60 - 12 = 48. Then 48 - 12 = 36. Then 36 - 12 = 24. Then 24 - 12 = 12. Wait, no! Hold",
+          "correct": false,
+          "latency_seconds": 5.250125453982037,
+          "output_tokens": 256,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "<think>\nOkay, so I need to figure out what 144 divided by 12 equals. Let me think step by step.\n\nFirst, when dividing numbers, it's helpful to remember that division is essentially repeated subtraction. So, if I have 144 and want to divide it by 12, maybe I can subtract 12 from 144 as many times as possible until I reach zero or get close enough to zero without going over.\n\nLet me start with 144 - 12 = 132. Then 132 - 12 = 120. Then 120 - 12 = 108. Then 108 - 12 = 96. Then 96 - 12 = 84. Then 84 - 12 = 72. Then 72 - 12 = 60. Then 60 - 12 = 48. Then 48 - 12 = 36. Then 36 - 12 = 24. Then 24 - 12 = 12. Wait, no! Hold"
+        },
+        {
+          "id": "arith-003",
+          "category": "arithmetic",
+          "expected_answer": "56",
+          "predicted_answer": "Let me try that. First, 5*8. That's straightforward: five lots of eight. Well, five times eight is 40 because 8+8+8=24, and then 16 more (since 5-1=4), making 40. So 5*8 is 40. Now, 2*",
+          "correct": false,
+          "latency_seconds": 5.240174356964417,
+          "output_tokens": 256,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "<think>\nOkay, so I need to calculate 7 times 8. Let me think about how multiplication works. When you multiply two numbers together, it's like adding one number to itself as many times as the other number is. So for example, if I have 3 times 4, that would be 3 + 3 + 3 = 9. \n\nBut in this case, we're multiplying 7 and 8. Hmm, let's see. If I want to add seven groups of eight, each group has eight items. But maybe there's another way to visualize this. Maybe I can break down 7 into smaller parts that are easier to work with. For instance, 7 is equal to 5 plus 2. Then, instead of multiplying 7*8, I could first find 5*8 and then add 2*8.\n\nLet me try that. First, 5*8. That's straightforward: five lots of eight. Well, five times eight is 40 because 8+8+8=24, and then 16 more (since 5-1=4), making 40. So 5*8 is 40. Now, 2*"
+        },
+        {
+          "id": "arith-004",
+          "category": "arithmetic",
+          "expected_answer": "57",
+          "predicted_answer": "First,",
+          "correct": false,
+          "latency_seconds": 5.23992335103685,
+          "output_tokens": 256,
+          "malformed_or_empty": true,
+          "think_tags_compliant": false,
+          "output": "<think>\nOkay, so I need to solve this subtraction problem: 125 minus 68. Hmm, let's see. To subtract one number from another, you can think of it as taking away that many units from the first number. Let me write down the numbers:\n\nFirst number: 125  \nSecond number: 68  \n\nSo, if I want to find out how much 125 is when we take away 68, that would be 125 - 68. \n\nLet me try breaking this down into smaller steps. Maybe I can make the subtraction easier by adjusting both numbers. For example, subtracting 68 instead of adding 68 might help. Let me think.\n\nIf I subtract 60 from 125 and then subtract 8 from the remaining amount, maybe that will work. Let me check that.\n\nStarting with 125 minus 60. That's straightforward; 125 minus 60 is 65 because 120 + 5 = 125. So now we have 65 left. Then, subtracting 8 more from 65. Let's do that step by step.\n\nFirst,"
+        },
+        {
+          "id": "arith-005",
+          "category": "arithmetic",
+          "expected_answer": "10",
+          "predicted_answer": "Multiplying 3 by 4 gives 12. But wait, hold on. The original problem was 2.5 times 4. If I remember correctly, sometimes people write problems like \"2.5 x 4\" instead of writing out all the steps. Maybe they",
+          "correct": false,
+          "latency_seconds": 5.2401507290196605,
+          "output_tokens": 256,
+          "malformed_or_empty": false,
+          "think_tags_compliant": false,
+          "output": "<think>\nOkay, so I need to solve this multiplication problem: 2.5 multiplied by 4. Hmm, let me think about how to approach this. Multiplying decimals can be tricky because you have to consider the number of decimal places in each number and adjust accordingly when multiplying.\n\nFirst, maybe I should convert both numbers into fractions or whole numbers with common denominators? Let's see. 2.5 is the same as 2 + 0.5, which would be 10/4 (since 2 divided by 1 is 2) plus 1/2 (which is 2/4). So that makes it 10/4 + 2/4 = 12/4. Wait, but 12/4 simplifies to 3! So 2.5 is equal to 3. Then 4 remains 4. So now we're multiplying 3 by 4. That seems easier.\n\nMultiplying 3 by 4 gives 12. But wait, hold on. The original problem was 2.5 times 4. If I remember correctly, sometimes people write problems like \"2.5 x 4\" instead of writing out all the steps. Maybe they"
+        }
+      ]
+    }
+  }
+}
